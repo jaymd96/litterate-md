@@ -1,0 +1,293 @@
+# LITTERATE-MD
+
+Literate programming for documentation and specifications
+
+## OVERVIEW
+
+Litterate-MD transforms annotated CommonMark documentation into beautiful static sites with:
+- Side-by-side layout (annotations left, documentation right)
+- Powerful fuzzy search across all content
+- Keyboard-driven navigation
+- Minimal, focused design aesthetic
+- Full-page overlays for search and navigation
+
+## INSTALLATION
+
+```bash
+pixi install
+```
+
+## BASIC USAGE
+
+Generate documentation from annotated markdown files:
+
+```bash
+# Using a config file (recommended)
+litterate-md --config litterate-md.config.py
+
+# Using CLI arguments
+litterate-md -n "My Documentation" -o ./site/ *.md
+
+# Process files from current directory
+litterate-md ./**/*.md
+
+# View LLM-friendly help
+litterate-md --llm-txt
+```
+
+## ANNOTATION SYNTAX
+
+In your markdown files, use special markers to add literate annotations:
+
+```markdown
+#> This is a stream-of-consciousness annotation
+#> that provides context and guidance for readers.
+#> These appear on the left side in the generated output.
+
+# Main Documentation Heading
+
+Your regular markdown documentation goes here.
+This appears on the right side.
+
+#> You can add more annotations anywhere in the file.
+#> They help guide readers through the content.
+
+## Another Section
+
+More documentation content here.
+```
+
+**Annotation Markers:**
+- `#>` - Start a new annotation block
+- `#`  - Continue the previous annotation (must follow a `#>` line)
+
+All other lines are treated as regular documentation content.
+
+## CONFIGURATION
+
+### Config File Format
+
+Create `litterate-md.config.py`:
+
+```python
+# Project metadata
+name = "My Documentation"
+description = "A guided tour through our system"
+
+# File patterns to process
+files = [
+    "./docs/**/*.md",
+    "./specs/**/*.md",
+]
+
+# Output settings
+output_directory = "./site/"
+baseURL = "/"  # Use "./" for local, "/" for web root, "/repo-name/" for GitHub Pages
+
+# Optional settings
+wrap = 0  # Line wrapping (0 = disabled)
+verbose = True  # Show detailed output
+```
+
+Or use JSON format (`config.json`):
+
+```json
+{
+  "name": "My Documentation",
+  "description": "Description here",
+  "files": ["./docs/**/*.md"],
+  "output_directory": "./site/",
+  "baseURL": "/"
+}
+```
+
+### Available Options
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `name` | string | "Documentation" | Project name shown in header |
+| `description` | string | - | Markdown description for index page |
+| `files` | list | `["./**/*.md"]` | Glob patterns for input files |
+| `output_directory` | string | `"./docs/"` | Where to save generated site |
+| `baseURL` | string | `"./"` | Base URL for deployment |
+| `wrap` | int | `0` | Line wrapping limit (0 = no wrap) |
+| `verbose` | bool | `False` | Show detailed output |
+| `annotation_start_mark` | string | `"#>"` | Marker to start annotations |
+| `annotation_continue_mark` | string | `"#"` | Marker to continue annotations |
+
+## CLI OPTIONS
+
+```
+Usage: litterate-md [OPTIONS] [FILES]...
+
+Options:
+  --llm-txt              Display this help and exit
+  --config PATH          Configuration file (.py or .json)
+  -n, --name TEXT        Project name
+  -d, --description TEXT Project description
+  -w, --wrap INT         Wrap lines to N characters
+  -b, --base-url TEXT    Base URL for deployment
+  -v, --verbose          Verbose output
+  -o, --output PATH      Output directory
+  --help                 Show help message
+```
+
+**Priority:** CLI arguments > config file > defaults
+
+## KEYBOARD SHORTCUTS
+
+In the generated documentation site:
+
+- **Space** - Open search overlay
+- **?** - Show keyboard shortcuts help
+- **Esc** - Close overlays
+- **↑/↓** - Navigate search results
+- **Enter** - Go to selected search result
+- **Click burger menu (☰)** - Open table of contents
+
+## OUTPUT STRUCTURE
+
+Generated files:
+
+```
+docs/
+├── index.html              # Landing page with full ToC
+├── main.css                # Styles
+├── libsearch.js            # Search library
+├── search.js               # Search UI and keyboard shortcuts
+├── search-data.js          # Searchable content index
+└── your-file.md.html       # Generated page (mirrors source structure)
+```
+
+## DEPLOYMENT
+
+### GitHub Pages
+
+1. Generate to `./docs/` directory
+2. Set `baseURL = "/repo-name/"` in config
+3. Enable GitHub Pages from `/docs` folder in settings
+
+### Netlify / Vercel
+
+1. Generate to any directory
+2. Set `baseURL = "/"`
+3. Deploy the output directory
+
+### Local Viewing
+
+Use `baseURL = "./"` (default) to view by opening `docs/index.html` directly in a browser.
+
+## SEARCH FUNCTIONALITY
+
+The search feature:
+- Searches across all documentation content, annotations, and headings
+- Provides fuzzy matching for flexible queries
+- Ranks results by relevance
+- Highlights matching terms
+- No backend required - runs entirely in the browser
+
+## FEATURES
+
+### Side-by-Side Layout
+- Annotations on left (white background, lighter text)
+- Documentation on right (standard markdown rendering)
+- Clean separation of explanatory notes and factual content
+
+### Full-Page Overlays
+- Search: Fuzzy search with keyboard navigation
+- Table of Contents: All pages + current page headings
+- Keyboard Shortcuts: Reference for all shortcuts
+
+### Responsive Design
+- Desktop: Side-by-side layout
+- Mobile/Tablet: Stacked layout (annotations above documentation)
+
+### Static Output
+- No server required
+- Fast loading
+- Deploy anywhere
+- Works offline
+
+## USE CASES
+
+Litterate-MD is ideal for:
+
+- **Technical Specifications** - Guide readers through complex specs
+- **API Documentation** - Explain design decisions alongside API reference
+- **Architecture Guides** - Provide context for system architecture
+- **Educational Content** - Progressive disclosure of concepts
+- **Design Documents** - Share the "why" behind technical decisions
+- **RFC-Style Documents** - Narrative explanations of formal proposals
+
+## EXAMPLES
+
+See `example-docs/` directory for working examples:
+- `introduction.md` - Basic features and concepts
+- `advanced-features.md` - Advanced usage and customization
+
+Generate the examples:
+```bash
+pixi run litterate-md --config litterate-md.config.py
+```
+
+## DEVELOPMENT
+
+```bash
+# Install dependencies
+pixi install
+
+# Run tests
+pixi run test
+
+# Format code
+pixi run fmt
+
+# Lint code
+pixi run lint
+
+# Generate documentation for this project
+pixi run docs
+```
+
+## DIFFERENCES FROM ORIGINAL LITTERATE
+
+Litterate-MD is inspired by litterate but designed for documentation:
+
+| Feature | Original Litterate | Litterate-MD |
+|---------|-------------------|--------------|
+| Input | Code files | Markdown files |
+| Left side | Doc annotations | Stream-of-consciousness guides |
+| Right side | Source code | Documentation content |
+| Search | No | Yes (fuzzy, keyboard-driven) |
+| Navigation | Basic | Full ToC, burger menu, shortcuts |
+| Use case | Code documentation | Documentation sites, specs |
+
+## TIPS
+
+1. **Annotations should guide, not repeat**: Don't restate what the documentation says. Instead, provide context, connections, and insights.
+
+2. **Use annotations for "meta" information**: Explain why something is important, how it relates to other concepts, or what readers should focus on.
+
+3. **Keep the focus**: The side-by-side layout works best when annotations and content complement each other.
+
+4. **Test locally first**: Use `baseURL = "./"` to preview before deploying.
+
+5. **Organize content logically**: Good file names and structure help navigation.
+
+## TROUBLESHOOTING
+
+**No files found**: Check that your glob patterns match your files. Use `--verbose` to see what files are being processed.
+
+**Links broken after deployment**: Make sure `baseURL` matches your deployment path.
+
+**JavaScript files missing**: Ensure the generator copied all static files (libsearch.js, search.js).
+
+**Search not working**: Check browser console for errors. Ensure search-data.js was generated.
+
+## LICENSE
+
+MIT
+
+## CREDITS
+
+Inspired by litterate (https://github.com/thesephist/litterate) by Linus Lee.

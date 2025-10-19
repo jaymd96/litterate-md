@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>example-docs/introduction.md - Litterate-MD</title>
+    <link rel="stylesheet" href="../main.css">
+</head>
+
+<body>
+    <!-- Header with burger menu -->
+    <header class="site-header">
+        <button class="burger-menu" id="burgerMenu" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <h1 class="site-title">Litterate-MD</h1>
+        <div class="header-actions">
+            <button class="header-btn" id="searchBtn" title="Search (Space)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+            <button class="header-btn" id="helpBtn" title="Keyboard shortcuts (?)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main content area -->
+    <main class="page-content">
+        <div class="line title-line">
+            <div class="annotation">
+                <h2 class="page-title-annotation">Stream of Consciousness</h2>
+            </div>
+            <div class="documentation">
+                <h2 class="page-title-doc">example-docs/introduction.md</h2>
+                <em><a class="back-link" href="../index.html">← Back to index</a></em>
+            </div>
+        </div>
+        <div class="line"><div class="annotation"><p>Welcome to the first example of litterate-md!
+This annotation appears on the left side as a stream-of-consciousness guide.</p></div><div class="documentation"><h1>Introduction to Litterate-MD</h1>
+<p>Litterate-MD is a tool for creating beautiful, guided documentation. It combines the principles of literate programming with modern documentation practices.</p></div></div>
+<div class="line"><div class="annotation"><p>Notice how we can add explanatory notes that help guide the reader
+through the documentation. These annotations provide context and insight.</p></div><div class="documentation"><h2>What is Literate Programming?</h2>
+<p>Literate programming, introduced by Donald Knuth, is a methodology that treats programs as literature meant to be read by humans. Instead of writing code for computers with occasional comments for humans, you write for humans with embedded code.</p></div></div>
+<div class="line"><div class="annotation"><p>This concept translates beautifully to documentation.
+Instead of just presenting facts, we can guide the reader's journey.</p></div><div class="documentation"><h2>How Litterate-MD Works</h2>
+<p>The tool processes markdown files that contain special annotation markers:</p>
+<ul>
+<li>Lines starting with <code>#&gt;</code> begin an annotation</li>
+<li>Lines starting with <code>#</code> continue the annotation</li>
+<li>All other lines are regular documentation</li>
+</ul></div></div>
+<div class="line"><div class="annotation"><p>The result is a side-by-side layout where your annotations
+provide a narrative thread through the documentation.</p></div><div class="documentation"><h2>Key Features</h2>
+<h3>Interactive Search</h3>
+<p>Press the spacebar anywhere on the site to open a powerful search interface that searches through all content, annotations, and headings.</p></div></div>
+<div class="line"><div class="annotation"><p>The search is powered by libsearch, providing fast,
+index-free full-text search with ranking.</p></div><div class="documentation"><h3>Keyboard Shortcuts</h3>
+<p>Navigate the documentation efficiently with keyboard shortcuts:</p>
+<ul>
+<li><strong>Space</strong>: Open search</li>
+<li><strong>?</strong>: Show keyboard shortcuts help</li>
+<li><strong>Esc</strong>: Close overlays</li>
+<li><strong>↑/↓</strong>: Navigate search results</li>
+<li><strong>Enter</strong>: Go to selected result</li>
+</ul></div></div>
+<div class="line"><div class="annotation"><p>These shortcuts make exploring documentation fast and intuitive,
+similar to modern development tools like IntelliJ IDEA.</p></div><div class="documentation"><h3>Beautiful Design</h3>
+<p>The minimalist design is inspired by the original litterate tool, with a clean side-by-side layout that keeps your focus on one thing at a time.</p></div></div>
+<div class="line"><div class="annotation"><p>Notice the subtle use of typography, spacing, and color
+to create a calm, focused reading experience.</p></div><div class="documentation"><h2>Getting Started</h2>
+<p>To use litterate-md on your own documentation:</p>
+<ol>
+<li>Install the tool with <code>pixi install</code></li>
+<li>Create markdown files with <code>#&gt;</code> annotations</li>
+<li>Run <code>litterate-md</code> to generate your site</li>
+<li>Open <code>docs/index.html</code> in your browser</li>
+</ol></div></div>
+<div class="line"><div class="annotation"><p>That's all there is to it! The tool handles the rest,
+generating a complete static site with search and navigation.</p></div><div class="documentation"><h2>Philosophy</h2>
+<p>Documentation should be a journey, not just a reference. By adding stream-of-consciousness annotations, you can guide readers through complex topics, highlight important connections, and provide the "why" behind the "what".</p></div></div>
+<div class="line"><div class="annotation"><p>This approach works especially well for:
+- Specifications and RFCs
+- Technical documentation
+- Learning resources
+- Design documents</p></div><div class="documentation"><h2>Next Steps</h2>
+<p>Try exploring the search (press Space) or view the keyboard shortcuts (press ?). The documentation you're reading right now was generated with litterate-md!</p></div></div>
+<div class="line"><div class="annotation"><p>This is just the beginning. Imagine using this for
+API documentation, architecture guides, or educational content.
+The possibilities are endless!</p></div><div class="documentation"></div></div>
+    </main>
+
+    <!-- Table of Contents Overlay -->
+    <div class="overlay" id="tocOverlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Table of Contents</h2>
+                <button class="close-btn" id="closeToc" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <nav class="toc-nav">
+                    <h3>All Pages</h3>
+                    <ul class="toc-list">
+                        
+                        <li class="toc-item">
+                            <a href="example-docs/introduction.md.html">example-docs/introduction.md</a>
+                        </li>
+                        
+                        <li class="toc-item">
+                            <a href="example-docs/advanced-features.md.html">example-docs/advanced-features.md</a>
+                        </li>
+                        
+                    </ul>
+
+                    
+                    <h3>On This Page</h3>
+                    <ul class="toc-list">
+                        
+                        <li class="toc-item toc-level-1">
+                            <a href="#introduction-to-litterate-md">Introduction to Litterate-MD</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#what-is-literate-programming?">What is Literate Programming?</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#how-litterate-md-works">How Litterate-MD Works</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#key-features">Key Features</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#interactive-search">Interactive Search</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#keyboard-shortcuts">Keyboard Shortcuts</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#beautiful-design">Beautiful Design</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#getting-started">Getting Started</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#philosophy">Philosophy</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#next-steps">Next Steps</a>
+                        </li>
+                        
+                    </ul>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="overlay" id="searchOverlay">
+        <div class="overlay-content search-overlay-content">
+            <div class="overlay-header">
+                <h2>Search Documentation</h2>
+                <button class="close-btn" id="closeSearch" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Type to search..."
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Overlay -->
+    <div class="overlay" id="helpOverlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Keyboard Shortcuts</h2>
+                <button class="close-btn" id="closeHelp" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <dl class="shortcuts-list">
+                    <dt><kbd>Space</kbd></dt>
+                    <dd>Open search</dd>
+
+                    <dt><kbd>?</kbd></dt>
+                    <dd>Show this help</dd>
+
+                    <dt><kbd>Esc</kbd></dt>
+                    <dd>Close overlays</dd>
+
+                    <dt><kbd>↑</kbd> <kbd>↓</kbd></dt>
+                    <dd>Navigate search results</dd>
+
+                    <dt><kbd>Enter</kbd></dt>
+                    <dd>Go to selected result</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../libsearch.js"></script>
+    <script src="../search-data.js"></script>
+    <script src="../search.js"></script>
+
+    <!-- Syntax highlighting for code blocks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

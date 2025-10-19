@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>example-docs/advanced-features.md - Litterate-MD</title>
+    <link rel="stylesheet" href="../main.css">
+</head>
+
+<body>
+    <!-- Header with burger menu -->
+    <header class="site-header">
+        <button class="burger-menu" id="burgerMenu" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <h1 class="site-title">Litterate-MD</h1>
+        <div class="header-actions">
+            <button class="header-btn" id="searchBtn" title="Search (Space)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+            <button class="header-btn" id="helpBtn" title="Keyboard shortcuts (?)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main content area -->
+    <main class="page-content">
+        <div class="line title-line">
+            <div class="annotation">
+                <h2 class="page-title-annotation">Stream of Consciousness</h2>
+            </div>
+            <div class="documentation">
+                <h2 class="page-title-doc">example-docs/advanced-features.md</h2>
+                <em><a class="back-link" href="../index.html">← Back to index</a></em>
+            </div>
+        </div>
+        <div class="line"><div class="annotation"><p>This second page demonstrates how litterate-md handles
+multiple documentation files and navigation between them.</p></div><div class="documentation"><h1>Advanced Features</h1>
+<p>This page covers some of the more advanced features and use cases for litterate-md.</p>
+<h2>Table of Contents Navigation</h2></div></div>
+<div class="line"><div class="annotation"><p>Click the burger menu (☰) in the top-left to see a
+table of contents with all pages in your documentation.</p></div><div class="documentation"><p>The burger menu provides a full-page overlay with:
+- All documentation pages
+- Current page headings
+- Quick navigation</p>
+<p>This makes it easy to jump between different sections and pages without losing your place.</p></div></div>
+<div class="line"><div class="annotation"><p>The ToC is especially useful for large documentation sites
+with dozens of pages. It's always just one click away.</p></div><div class="documentation"><h2>Customization</h2>
+<p>You can customize litterate-md through a configuration file:</p>
+<p>```python</p>
+<h1>litterate-md.config.py</h1>
+<p>name = "My Documentation"
+description = "A guided tour through our system"
+files = ["./docs/*<em>/</em>.md"]
+output_directory = "./site/"
+baseURL = "/my-docs/"
+```</p></div></div>
+<div class="line"><div class="annotation"><p>The configuration system is flexible, supporting both
+Python and JSON config files for maximum convenience.</p></div><div class="documentation"><h3>Available Options</h3>
+<ul>
+<li><strong>name</strong>: Project name shown in the header</li>
+<li><strong>description</strong>: Description shown on the index page</li>
+<li><strong>files</strong>: Glob patterns for markdown files to process</li>
+<li><strong>output_directory</strong>: Where to save generated HTML</li>
+<li><strong>baseURL</strong>: Base URL for deployment (important for GitHub Pages)</li>
+<li><strong>wrap</strong>: Line wrapping limit (0 = no wrapping)</li>
+<li><strong>annotation_start_mark</strong>: Marker to start annotations (default: <code>#&gt;</code>)</li>
+<li><strong>annotation_continue_mark</strong>: Marker to continue annotations (default: <code>#</code>)</li>
+</ul></div></div>
+<div class="line"><div class="annotation"><p>Most users will only need to set name, description, and baseURL.
+The defaults work well for typical documentation projects.</p></div><div class="documentation"><h2>Deployment</h2>
+<p>Litterate-MD generates a static site that can be hosted anywhere:</p>
+<h3>GitHub Pages</h3>
+<ol>
+<li>Generate docs to <code>./docs/</code> directory</li>
+<li>Enable GitHub Pages from the <code>/docs</code> folder</li>
+<li>Set <code>baseURL</code> to your repository name (e.g., <code>/my-repo/</code>)</li>
+</ol></div></div>
+<div class="line"><div class="annotation"><p>GitHub Pages is the easiest deployment option.
+Just push your docs folder and enable Pages in settings.</p></div><div class="documentation"><h3>Netlify / Vercel</h3>
+<ol>
+<li>Generate docs to any directory</li>
+<li>Deploy the output directory</li>
+<li>Set <code>baseURL = "/"</code> for root deployment</li>
+</ol>
+<h3>Local Viewing</h3>
+<p>For local development, the default <code>baseURL = "./"</code> enables viewing the generated site directly by opening <code>docs/index.html</code> in your browser.</p></div></div>
+<div class="line"><div class="annotation"><p>This is perfect for previewing changes before deployment.
+No server needed!</p></div><div class="documentation"><h2>Best Practices</h2>
+<h3>Writing Annotations</h3>
+<p>Good annotations:
+- Provide context and motivation
+- Explain the "why" not just the "what"
+- Guide the reader through complex topics
+- Highlight connections and implications</p></div></div>
+<div class="line"><div class="annotation"><p>Think of annotations as your voice speaking to the reader,
+helping them understand not just what the documentation says,
+but why it matters and how it fits together.</p></div><div class="documentation"><h3>Organizing Content</h3>
+<p>For larger documentation sites:
+- Use clear, descriptive filenames
+- Group related pages in directories
+- Create a logical reading order
+- Link between pages where appropriate</p></div></div>
+<div class="line"><div class="annotation"><p>The burger menu shows all pages, but good organization
+helps readers navigate your content more intuitively.</p></div><div class="documentation"><h2>Technical Details</h2>
+<h3>Under the Hood</h3>
+<p>Litterate-MD is built with:
+- <strong>Python 3.11+</strong>: Modern Python for clean, maintainable code
+- <strong>Markdown</strong>: CommonMark-compliant rendering
+- <strong>Jinja2</strong>: Powerful templating engine
+- <strong>Custom libsearch</strong>: Fast, index-free search
+- <strong>Pixi</strong>: Modern Python package management</p></div></div>
+<div class="line"><div class="annotation"><p>We chose these technologies for their reliability,
+performance, and developer experience.</p></div><div class="documentation"><h3>Performance</h3>
+<p>The generated sites are:
+- <strong>Lightweight</strong>: No heavy JavaScript frameworks
+- <strong>Fast</strong>: Static HTML loads instantly
+- <strong>Searchable</strong>: Client-side search with no backend needed
+- <strong>Accessible</strong>: Semantic HTML with keyboard navigation</p></div></div>
+<div class="line"><div class="annotation"><p>These performance characteristics make litterate-md ideal
+for documentation that needs to load quickly and work everywhere.</p></div><div class="documentation"><h2>Examples in the Wild</h2>
+<p>Litterate-MD is perfect for:</p>
+<ul>
+<li><strong>Technical specifications</strong>: Guide readers through complex RFCs</li>
+<li><strong>API documentation</strong>: Explain design decisions alongside API references</li>
+<li><strong>Architecture guides</strong>: Walk through system design with context</li>
+<li><strong>Educational content</strong>: Teach concepts with progressive disclosure</li>
+<li><strong>Design documents</strong>: Share the thinking behind technical decisions</li>
+</ul></div></div>
+<div class="line"><div class="annotation"><p>Each of these use cases benefits from the ability to provide
+both factual documentation and explanatory narrative.</p></div><div class="documentation"><h2>Contributing</h2>
+<p>Litterate-MD is open source! Contributions are welcome for:
+- Bug fixes and improvements
+- New features
+- Documentation enhancements
+- Example documentation sites
+- Template themes</p></div></div>
+<div class="line"><div class="annotation"><p>We'd love to see what you build with litterate-md!
+Share your documentation sites and help improve the tool.</p></div><div class="documentation"><h2>Conclusion</h2>
+<p>Litterate-MD brings the power of literate programming to documentation, creating guided reading experiences that help users understand complex topics more effectively.</p></div></div>
+<div class="line"><div class="annotation"><p>Thank you for exploring litterate-md! We hope it helps you
+create documentation that truly serves your readers.
+Happy writing! ✨</p></div><div class="documentation"></div></div>
+    </main>
+
+    <!-- Table of Contents Overlay -->
+    <div class="overlay" id="tocOverlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Table of Contents</h2>
+                <button class="close-btn" id="closeToc" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <nav class="toc-nav">
+                    <h3>All Pages</h3>
+                    <ul class="toc-list">
+                        
+                        <li class="toc-item">
+                            <a href="example-docs/introduction.md.html">example-docs/introduction.md</a>
+                        </li>
+                        
+                        <li class="toc-item">
+                            <a href="example-docs/advanced-features.md.html">example-docs/advanced-features.md</a>
+                        </li>
+                        
+                    </ul>
+
+                    
+                    <h3>On This Page</h3>
+                    <ul class="toc-list">
+                        
+                        <li class="toc-item toc-level-1">
+                            <a href="#advanced-features">Advanced Features</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#table-of-contents-navigation">Table of Contents Navigation</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#customization">Customization</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-1">
+                            <a href="#litterate-md.config.py">litterate-md.config.py</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#available-options">Available Options</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#deployment">Deployment</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#github-pages">GitHub Pages</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#netlify-/-vercel">Netlify / Vercel</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#local-viewing">Local Viewing</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#best-practices">Best Practices</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#writing-annotations">Writing Annotations</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#organizing-content">Organizing Content</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#technical-details">Technical Details</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#under-the-hood">Under the Hood</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-3">
+                            <a href="#performance">Performance</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#examples-in-the-wild">Examples in the Wild</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#contributing">Contributing</a>
+                        </li>
+                        
+                        <li class="toc-item toc-level-2">
+                            <a href="#conclusion">Conclusion</a>
+                        </li>
+                        
+                    </ul>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="overlay" id="searchOverlay">
+        <div class="overlay-content search-overlay-content">
+            <div class="overlay-header">
+                <h2>Search Documentation</h2>
+                <button class="close-btn" id="closeSearch" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Type to search..."
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Overlay -->
+    <div class="overlay" id="helpOverlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Keyboard Shortcuts</h2>
+                <button class="close-btn" id="closeHelp" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <dl class="shortcuts-list">
+                    <dt><kbd>Space</kbd></dt>
+                    <dd>Open search</dd>
+
+                    <dt><kbd>?</kbd></dt>
+                    <dd>Show this help</dd>
+
+                    <dt><kbd>Esc</kbd></dt>
+                    <dd>Close overlays</dd>
+
+                    <dt><kbd>↑</kbd> <kbd>↓</kbd></dt>
+                    <dd>Navigate search results</dd>
+
+                    <dt><kbd>Enter</kbd></dt>
+                    <dd>Go to selected result</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../libsearch.js"></script>
+    <script src="../search-data.js"></script>
+    <script src="../search.js"></script>
+
+    <!-- Syntax highlighting for code blocks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

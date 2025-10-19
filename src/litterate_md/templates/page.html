@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - {{ project_name }}</title>
+    <link rel="stylesheet" href="{{ cssURL }}">
+</head>
+
+<body>
+    <!-- Header with burger menu -->
+    <header class="site-header">
+        <button class="burger-menu" id="burgerMenu" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <h1 class="site-title">{{ project_name }}</h1>
+        <div class="header-actions">
+            <button class="header-btn" id="searchBtn" title="Search (Space)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+            <button class="header-btn" id="helpBtn" title="Keyboard shortcuts (?)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main content area -->
+    <main class="page-content">
+        <div class="line title-line">
+            <div class="annotation">
+                <h2 class="page-title-annotation">Stream of Consciousness</h2>
+            </div>
+            <div class="documentation">
+                <h2 class="page-title-doc">{{ title }}</h2>
+                <em><a class="back-link" href="{{ indexURL }}">← Back to index</a></em>
+            </div>
+        </div>
+        {{ lines | safe }}
+    </main>
+
+    <!-- Table of Contents Overlay -->
+    <div class="overlay" id="tocOverlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Table of Contents</h2>
+                <button class="close-btn" id="closeToc" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <nav class="toc-nav">
+                    <h3>All Pages</h3>
+                    <ul class="toc-list">
+                        {% for page in all_pages %}
+                        <li class="toc-item">
+                            <a href="{{ page.url }}">{{ page.title }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if headings %}
+                    <h3>On This Page</h3>
+                    <ul class="toc-list">
+                        {% for level, text, anchor_id in headings %}
+                        <li class="toc-item toc-level-{{ level }}">
+                            <a href="#{{ anchor_id }}">{{ text }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="overlay" id="searchOverlay">
+        <div class="overlay-content search-overlay-content">
+            <div class="overlay-header">
+                <h2>Search Documentation</h2>
+                <button class="close-btn" id="closeSearch" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Type to search..."
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Overlay -->
+    <div class="overlay" id="helpOverlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Keyboard Shortcuts</h2>
+                <button class="close-btn" id="closeHelp" aria-label="Close">×</button>
+            </div>
+            <div class="overlay-body">
+                <dl class="shortcuts-list">
+                    <dt><kbd>Space</kbd></dt>
+                    <dd>Open search</dd>
+
+                    <dt><kbd>?</kbd></dt>
+                    <dd>Show this help</dd>
+
+                    <dt><kbd>Esc</kbd></dt>
+                    <dd>Close overlays</dd>
+
+                    <dt><kbd>↑</kbd> <kbd>↓</kbd></dt>
+                    <dd>Navigate search results</dd>
+
+                    <dt><kbd>Enter</kbd></dt>
+                    <dd>Go to selected result</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ baseURL }}libsearch.js"></script>
+    <script src="{{ searchDataURL }}"></script>
+    <script src="{{ jsURL }}"></script>
+
+    <!-- Syntax highlighting for code blocks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
