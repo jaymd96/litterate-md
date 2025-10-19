@@ -102,10 +102,16 @@ def lines_to_line_pairs(
 
         if annotation_buffer or doc_line:
             # Render annotation as markdown if present
-            annotation_html = markdown.markdown(annotation_buffer) if annotation_buffer else ""
+            annotation_html = markdown.markdown(
+                annotation_buffer,
+                extensions=['fenced_code', 'tables', 'nl2br']
+            ) if annotation_buffer else ""
 
             # Render documentation as markdown
-            doc_html = markdown.markdown(doc_line) if doc_line else ""
+            doc_html = markdown.markdown(
+                doc_line,
+                extensions=['fenced_code', 'tables', 'nl2br']
+            ) if doc_line else ""
 
             # Add spacing between blocks for readability
             if line_pairs and line_pairs[-1][0]:
@@ -263,7 +269,10 @@ def populate_index_page(source_files: list[Path], config: dict[str, Any], all_pa
 
     return INDEX_TEMPLATE.render(
         title=config["name"],
-        description=markdown.markdown(config["description"]),
+        description=markdown.markdown(
+            config["description"],
+            extensions=['fenced_code', 'tables', 'nl2br']
+        ),
         sourcesList="\n".join(files_html),
         baseURL=css_base,
         all_pages=all_pages,

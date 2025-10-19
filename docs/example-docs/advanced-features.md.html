@@ -46,28 +46,28 @@
                 <em><a class="back-link" href="../index.html">← Back to index</a></em>
             </div>
         </div>
-        <div class="line"><div class="annotation"><p>This second page demonstrates how litterate-md handles
+        <div class="line"><div class="annotation"><p>This second page demonstrates how litterate-md handles<br />
 multiple documentation files and navigation between them.</p></div><div class="documentation"><h1>Advanced Features</h1>
 <p>This page covers some of the more advanced features and use cases for litterate-md.</p>
 <h2>Table of Contents Navigation</h2></div></div>
-<div class="line"><div class="annotation"><p>Click the burger menu (☰) in the top-left to see a
-table of contents with all pages in your documentation.</p></div><div class="documentation"><p>The burger menu provides a full-page overlay with:
-- All documentation pages
-- Current page headings
+<div class="line"><div class="annotation"><p>Click the burger menu (☰) in the top-left to see a<br />
+table of contents with all pages in your documentation.</p></div><div class="documentation"><p>The burger menu provides a full-page overlay with:<br />
+- All documentation pages<br />
+- Current page headings<br />
 - Quick navigation</p>
 <p>This makes it easy to jump between different sections and pages without losing your place.</p></div></div>
-<div class="line"><div class="annotation"><p>The ToC is especially useful for large documentation sites
+<div class="line"><div class="annotation"><p>The ToC is especially useful for large documentation sites<br />
 with dozens of pages. It's always just one click away.</p></div><div class="documentation"><h2>Customization</h2>
 <p>You can customize litterate-md through a configuration file:</p>
-<p>```python</p>
-<h1>litterate-md.config.py</h1>
-<p>name = "My Documentation"
-description = "A guided tour through our system"
-files = ["./docs/*<em>/</em>.md"]
-output_directory = "./site/"
-baseURL = "/my-docs/"
-```</p></div></div>
-<div class="line"><div class="annotation"><p>The configuration system is flexible, supporting both
+<pre><code class="language-python"># litterate-md.config.py
+
+name = &quot;My Documentation&quot;
+description = &quot;A guided tour through our system&quot;
+files = [&quot;./docs/**/*.md&quot;]
+output_directory = &quot;./site/&quot;
+baseURL = &quot;/my-docs/&quot;
+</code></pre></div></div>
+<div class="line"><div class="annotation"><p>The configuration system is flexible, supporting both<br />
 Python and JSON config files for maximum convenience.</p></div><div class="documentation"><h3>Available Options</h3>
 <ul>
 <li><strong>name</strong>: Project name shown in the header</li>
@@ -79,7 +79,7 @@ Python and JSON config files for maximum convenience.</p></div><div class="docum
 <li><strong>annotation_start_mark</strong>: Marker to start annotations (default: <code>#&gt;</code>)</li>
 <li><strong>annotation_continue_mark</strong>: Marker to continue annotations (default: <code>#</code>)</li>
 </ul></div></div>
-<div class="line"><div class="annotation"><p>Most users will only need to set name, description, and baseURL.
+<div class="line"><div class="annotation"><p>Most users will only need to set name, description, and baseURL.<br />
 The defaults work well for typical documentation projects.</p></div><div class="documentation"><h2>Deployment</h2>
 <p>Litterate-MD generates a static site that can be hosted anywhere:</p>
 <h3>GitHub Pages</h3>
@@ -88,7 +88,7 @@ The defaults work well for typical documentation projects.</p></div><div class="
 <li>Enable GitHub Pages from the <code>/docs</code> folder</li>
 <li>Set <code>baseURL</code> to your repository name (e.g., <code>/my-repo/</code>)</li>
 </ol></div></div>
-<div class="line"><div class="annotation"><p>GitHub Pages is the easiest deployment option.
+<div class="line"><div class="annotation"><p>GitHub Pages is the easiest deployment option.<br />
 Just push your docs folder and enable Pages in settings.</p></div><div class="documentation"><h3>Netlify / Vercel</h3>
 <ol>
 <li>Generate docs to any directory</li>
@@ -97,39 +97,39 @@ Just push your docs folder and enable Pages in settings.</p></div><div class="do
 </ol>
 <h3>Local Viewing</h3>
 <p>For local development, the default <code>baseURL = "./"</code> enables viewing the generated site directly by opening <code>docs/index.html</code> in your browser.</p></div></div>
-<div class="line"><div class="annotation"><p>This is perfect for previewing changes before deployment.
+<div class="line"><div class="annotation"><p>This is perfect for previewing changes before deployment.<br />
 No server needed!</p></div><div class="documentation"><h2>Best Practices</h2>
 <h3>Writing Annotations</h3>
-<p>Good annotations:
-- Provide context and motivation
-- Explain the "why" not just the "what"
-- Guide the reader through complex topics
+<p>Good annotations:<br />
+- Provide context and motivation<br />
+- Explain the "why" not just the "what"<br />
+- Guide the reader through complex topics<br />
 - Highlight connections and implications</p></div></div>
-<div class="line"><div class="annotation"><p>Think of annotations as your voice speaking to the reader,
-helping them understand not just what the documentation says,
+<div class="line"><div class="annotation"><p>Think of annotations as your voice speaking to the reader,<br />
+helping them understand not just what the documentation says,<br />
 but why it matters and how it fits together.</p></div><div class="documentation"><h3>Organizing Content</h3>
-<p>For larger documentation sites:
-- Use clear, descriptive filenames
-- Group related pages in directories
-- Create a logical reading order
+<p>For larger documentation sites:<br />
+- Use clear, descriptive filenames<br />
+- Group related pages in directories<br />
+- Create a logical reading order<br />
 - Link between pages where appropriate</p></div></div>
-<div class="line"><div class="annotation"><p>The burger menu shows all pages, but good organization
+<div class="line"><div class="annotation"><p>The burger menu shows all pages, but good organization<br />
 helps readers navigate your content more intuitively.</p></div><div class="documentation"><h2>Technical Details</h2>
 <h3>Under the Hood</h3>
-<p>Litterate-MD is built with:
-- <strong>Python 3.11+</strong>: Modern Python for clean, maintainable code
-- <strong>Markdown</strong>: CommonMark-compliant rendering
-- <strong>Jinja2</strong>: Powerful templating engine
-- <strong>Custom libsearch</strong>: Fast, index-free search
+<p>Litterate-MD is built with:<br />
+- <strong>Python 3.11+</strong>: Modern Python for clean, maintainable code<br />
+- <strong>Markdown</strong>: CommonMark-compliant rendering<br />
+- <strong>Jinja2</strong>: Powerful templating engine<br />
+- <strong>Custom libsearch</strong>: Fast, index-free search<br />
 - <strong>Pixi</strong>: Modern Python package management</p></div></div>
-<div class="line"><div class="annotation"><p>We chose these technologies for their reliability,
+<div class="line"><div class="annotation"><p>We chose these technologies for their reliability,<br />
 performance, and developer experience.</p></div><div class="documentation"><h3>Performance</h3>
-<p>The generated sites are:
-- <strong>Lightweight</strong>: No heavy JavaScript frameworks
-- <strong>Fast</strong>: Static HTML loads instantly
-- <strong>Searchable</strong>: Client-side search with no backend needed
+<p>The generated sites are:<br />
+- <strong>Lightweight</strong>: No heavy JavaScript frameworks<br />
+- <strong>Fast</strong>: Static HTML loads instantly<br />
+- <strong>Searchable</strong>: Client-side search with no backend needed<br />
 - <strong>Accessible</strong>: Semantic HTML with keyboard navigation</p></div></div>
-<div class="line"><div class="annotation"><p>These performance characteristics make litterate-md ideal
+<div class="line"><div class="annotation"><p>These performance characteristics make litterate-md ideal<br />
 for documentation that needs to load quickly and work everywhere.</p></div><div class="documentation"><h2>Examples in the Wild</h2>
 <p>Litterate-MD is perfect for:</p>
 <ul>
@@ -139,19 +139,19 @@ for documentation that needs to load quickly and work everywhere.</p></div><div 
 <li><strong>Educational content</strong>: Teach concepts with progressive disclosure</li>
 <li><strong>Design documents</strong>: Share the thinking behind technical decisions</li>
 </ul></div></div>
-<div class="line"><div class="annotation"><p>Each of these use cases benefits from the ability to provide
+<div class="line"><div class="annotation"><p>Each of these use cases benefits from the ability to provide<br />
 both factual documentation and explanatory narrative.</p></div><div class="documentation"><h2>Contributing</h2>
-<p>Litterate-MD is open source! Contributions are welcome for:
-- Bug fixes and improvements
-- New features
-- Documentation enhancements
-- Example documentation sites
+<p>Litterate-MD is open source! Contributions are welcome for:<br />
+- Bug fixes and improvements<br />
+- New features<br />
+- Documentation enhancements<br />
+- Example documentation sites<br />
 - Template themes</p></div></div>
-<div class="line"><div class="annotation"><p>We'd love to see what you build with litterate-md!
+<div class="line"><div class="annotation"><p>We'd love to see what you build with litterate-md!<br />
 Share your documentation sites and help improve the tool.</p></div><div class="documentation"><h2>Conclusion</h2>
 <p>Litterate-MD brings the power of literate programming to documentation, creating guided reading experiences that help users understand complex topics more effectively.</p></div></div>
-<div class="line"><div class="annotation"><p>Thank you for exploring litterate-md! We hope it helps you
-create documentation that truly serves your readers.
+<div class="line"><div class="annotation"><p>Thank you for exploring litterate-md! We hope it helps you<br />
+create documentation that truly serves your readers.<br />
 Happy writing! ✨</p></div><div class="documentation"></div></div>
     </main>
 
